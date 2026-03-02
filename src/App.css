@@ -1,0 +1,237 @@
+/* Ember App Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Glow layers */
+.glow-outer,
+.glow-middle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.glow-outer {
+  filter: blur(40px);
+}
+
+.glow-middle {
+  filter: blur(25px);
+}
+
+/* The ember itself */
+.ember {
+  position: absolute;
+  border-radius: 50%;
+  transition: 
+    width 0.3s ease-out,
+    height 0.3s ease-out,
+    box-shadow 0.3s ease-out,
+    transform 0.3s ease-out;
+  will-change: transform, box-shadow;
+}
+
+/* Highlight shimmer on ember */
+.ember-highlight {
+  position: absolute;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.5s ease-out;
+}
+
+/* Info toggle button */
+.info-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(254, 243, 199, 0.2);
+  background: rgba(26, 26, 26, 0.8);
+  color: #fef3c7;
+  font-size: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.info-toggle:hover {
+  background: rgba(254, 243, 199, 0.1);
+  border-color: rgba(254, 243, 199, 0.4);
+}
+
+.info-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Info panel */
+.info-panel {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  max-width: 280px;
+  padding: 20px 24px;
+  background: rgba(26, 26, 26, 0.95);
+  border: 1px solid rgba(254, 243, 199, 0.15);
+  border-radius: 16px;
+  color: #fef3c7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: fadeIn 0.2s ease-out;
+  z-index: 99;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.info-panel h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.info-panel .tagline {
+  font-size: 14px;
+  opacity: 0.7;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.info-panel p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.info-panel .period {
+  font-size: 12px;
+  text-transform: capitalize;
+  opacity: 0.6;
+  padding: 6px 12px;
+  background: rgba(254, 243, 199, 0.08);
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.info-panel .credits {
+  font-size: 11px;
+  opacity: 0.5;
+  margin-bottom: 0;
+}
+
+/* PWA safe areas */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .info-toggle {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  
+  .info-panel {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Subtle ambient animation for background */
+.app::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(217, 119, 6, 0.03) 0%,
+    transparent 50%
+  );
+  animation: ambientPulse 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ambientPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 375px) {
+  .info-panel {
+    left: 24px;
+    right: 24px;
+    max-width: none;
+  }
+}
+
+/* Dark mode is always on - this app is always dark */
+@media (prefers-color-scheme: light) {
+  /* Keep it dark anyway */
+  .app {
+    background: #1a1a1a;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ember,
+  .glow-outer,
+  .glow-middle,
+  .ember-highlight {
+    transition: none;
+  }
+  
+  .app::before {
+    animation: none;
+  }
+}
